@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!--
+  ─────────────────────────────────────────────────────────────
+  Diagnóstico Comercial Automatizado — Cloud Humans  (v2)
+  Endpoint final: diagnostico.cloudhumans.com
+  Cases reais ancorados no Airtable CRM (Type=Novo Cliente).
+  Tutorial inline por helpdesk · Preview interativo da entrega.
+  ─────────────────────────────────────────────────────────────
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diagnóstico Comercial Automatizado da Cloud Humans. Em até 2 dias úteis, descubra quanto da sua operação de atendimento pode ser automatizada com IA — em média mais de 60% nos cases reais da carteira.">
+<meta name="robots" content="index, follow">
+<title>Diagnóstico Comercial — Cloud Humans</title>
+<link rel="canonical" href="https://diagnostico.cloudhumans.com">
+
+<meta property="og:title" content="Diagnóstico Comercial — Cloud Humans">
+<meta property="og:description" content="Descubra em até 2 dias úteis o potencial de automação da sua operação de atendimento. Cases reais com média de 60%+ de retenção N1.">
+<meta property="og:url" content="https://diagnostico.cloudhumans.com">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://framerusercontent.com/images/rHE0ZEVWBdYhM0cQ93m8EvWhxxI.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --bg-dark: #0A0A0A;
+    --surface: #FFFFFF;
+    --surface-soft: #F4F4F0;
+    --text: #18181B;
+    --text-soft: #3F3F46;
+    --muted: #71717A;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --accent: #FF5C28;
+    --accent-soft: #FFF1EB;
+    --accent-hover: #E54A1A;
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --content: #6366F1;
+    --edicao: #F59E0B;
+    --visualizacao: #06B6D4;
+    --n3: #A855F7;
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.10);
+    --container: 1180px;
+    --transition: 200ms ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+  /* ─── Header ─────────────────────────────────────────── */
+  header.site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,247,0.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-content { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .logo img { height: 28px; }
+  .header-right { display: flex; align-items: center; gap: 18px; }
+  .header-right a { color: var(--text-soft); font-size: 14px; font-weight: 500; }
+  .header-right a:hover { color: var(--accent); }
+  .header-cta {
+    background: var(--text); color: white !important;
+    padding: 9px 18px; border-radius: 999px; font-weight: 600;
+    transition: background var(--transition);
+  }
+  .header-cta:hover { background: var(--accent) !important; }
+
+  /* ─── Sections ────────────────────────────────────────── */
+  section { padding: 80px 0; }
+  section.tight { padding: 56px 0; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--accent-soft); margin-bottom: 18px;
+  }
+  h1, h2, h3, h4, h5 { color: var(--text); font-weight: 700; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(36px, 5.5vw, 64px); line-height: 1.05; font-weight: 800; }
+  h2 { font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; }
+  h3 { font-size: clamp(22px, 2.4vw, 28px); }
+  h4 { font-size: 19px; line-height: 1.35; }
+  h5 { font-size: 16px; line-height: 1.35; }
+  .lead { font-size: 18px; color: var(--text-soft); max-width: 720px; margin-top: 18px; }
+  .center { text-align: center; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+  .section-head { max-width: 780px; }
+  .section-head.center { margin: 0 auto; }
+
+  /* ─── CTAs ───────────────────────────────────────────── */
+  .cta-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: white !important;
+    padding: 16px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 16px;
+    transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(255,92,40,0.30);
+  }
+  .cta-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,92,40,0.40); }
+  .cta-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text); color: white !important;
+    padding: 14px 24px; border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    transition: all var(--transition);
+  }
+  .cta-secondary:hover { background: var(--text-soft); }
+
+  /* ─── Hero ───────────────────────────────────────────── */
+  .hero { padding: 88px 0 56px; }
+  .hero-inner { max-width: 860px; }
+  .hero h1 .accent { color: var(--accent); }
+  .hero .lead { font-size: 20px; max-width: 680px; }
+  .qualification {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; padding: 10px 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; font-size: 14px; color: var(--text-soft);
+  }
+  .qualification strong { color: var(--text); font-weight: 600; }
+  .hero-ctas { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-trust {
+    margin-top: 56px; display: flex; gap: 32px; align-items: center;
+    flex-wrap: wrap; opacity: 0.7;
+  }
+  .hero-trust span { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+  .hero-trust .clients { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .hero-trust .clients img { height: 28px; max-width: 110px; object-fit: contain; opacity: 0.6; filter: grayscale(1); transition: opacity var(--transition); }
+  .hero-trust .clients img:hover { opacity: 0.85; }
+  .hero-trust .client-fallback { font-size: 15px; font-weight: 700; color: var(--text-soft); opacity: 0.55; letter-spacing: -0.01em; }
+
+  /* ─── Stats bar ──────────────────────────────────────── */
+  .stats { background: var(--bg-dark); color: white; padding: 56px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
+  .stat .num { font-size: clamp(40px, 5vw, 60px); font-weight: 800; color: var(--accent); letter-spacing: -0.03em; line-height: 1; }
+  .stat .label { margin-top: 12px; color: rgba(255,255,255,0.78); font-size: 15px; max-width: 280px; }
+
+  /* ─── Problem ────────────────────────────────────────── */
+  .problem { background: var(--surface); }
+  .pain-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .pain-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+    transition: all var(--transition);
+  }
+  .pain-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .pain-card .icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 20px;
+  }
+  .pain-card h5 { margin-bottom: 8px; }
+  .pain-card p { color: var(--text-soft); font-size: 14px; }
+
+  /* ─── How it works ──────────────────────────────────── */
+  .how { background: var(--bg); }
+  .steps-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; position: relative; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--text); color: white; font-weight: 700; font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .step h4 { margin-bottom: 8px; }
+  .step p { color: var(--text-soft); font-size: 15px; }
+  .step.featured { background: var(--text); color: white; border-color: var(--text); }
+  .step.featured h4, .step.featured p { color: white; }
+  .step.featured .step-num { background: var(--accent); }
+  .step.featured p { color: rgba(255,255,255,0.78); }
+
+  /* ─── Helpdesks tutorial INLINE ─────────────────────── */
+  .helpdesks { background: var(--surface); }
+  .helpdesk-tabs {
+    margin-top: 40px;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .helpdesk-tab {
+    background: var(--bg); border: 2px solid var(--border);
+    border-radius: var(--radius); padding: 22px 12px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; cursor: pointer;
+    transition: all var(--transition);
+  }
+  .helpdesk-tab:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .helpdesk-tab.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 6px 20px rgba(255,92,40,0.18);
+  }
+  .helpdesk-tab img { height: 36px; width: auto; object-fit: contain; }
+  .helpdesk-tab span { font-size: 13px; font-weight: 600; color: var(--text); }
+
+  .helpdesk-tutorial {
+    margin-top: 28px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    min-height: 360px;
+    transition: all var(--transition);
+  }
+  .tutorial-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .tutorial-header img { height: 32px; }
+  .tutorial-header h3 { font-size: 22px; }
+  .tutorial-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tutorial-step {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    display: flex; gap: 14px;
+  }
+  .tutorial-step .num {
+    flex-shrink: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .tutorial-step .body h6 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .tutorial-step .body p { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; }
+  .tutorial-step .body code {
+    background: var(--surface-soft); padding: 1px 6px; border-radius: 4px;
+    font-size: 12.5px; color: var(--accent); font-weight: 500;
+  }
+  .tutorial-note {
+    margin-top: 20px;
+    background: #FEF3E2; border: 1px solid #FBD38D;
+    color: #7C2D12; padding: 14px 18px; border-radius: var(--radius-sm);
+    font-size: 13.5px;
+  }
+  .tutorial-note strong { color: #5C1F0A; }
+  .tutorial-doclink {
+    margin-top: 18px; font-size: 13px; color: var(--muted);
+  }
+  .tutorial-doclink a { color: var(--accent); font-weight: 500; text-decoration: underline; }
+  .helpdesk-other {
+    margin-top: 24px; text-align: center; color: var(--muted); font-size: 14px;
+  }
+  .helpdesk-other a { color: var(--accent); font-weight: 500; }
+  .helpdesk-other a:hover { text-decoration: underline; }
+
+  /* ─── DELIVERY PREVIEW — interactive mockup ─────────── */
+  .delivery { background: var(--bg-dark); color: white; padding: 100px 0; }
+  .delivery .eyebrow { background: rgba(255,92,40,0.15); }
+  .delivery h2 { color: white; }
+  .delivery .lead { color: rgba(255,255,255,0.72); }
+
+  .preview-card {
+    margin-top: 56px;
+    background: var(--surface); color: var(--text);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .preview-header {
+    background: var(--surface-soft);
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .preview-dots { display: flex; gap: 6px; }
+  .preview-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #E4E4E7;
+  }
+  .preview-dots span:nth-child(1) { background: #EF4444; }
+  .preview-dots span:nth-child(2) { background: #F59E0B; }
+  .preview-dots span:nth-child(3) { background: #10B981; }
+  .preview-url {
+    flex: 1; background: var(--bg);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; color: var(--muted);
+    font-family: 'Monaco', monospace;
+  }
+  .preview-tab {
+    font-size: 12px; padding: 4px 10px; border-radius: 6px;
+    background: var(--accent); color: white; font-weight: 500;
+  }
+  .preview-body { padding: 36px; }
+
+  .preview-cockpit {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px;
+    margin-bottom: 30px;
+  }
+  .cockpit-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .cockpit-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .cockpit-card .value { font-size: 36px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; line-height: 1; margin-top: 8px; }
+  .cockpit-card .value.accent { color: var(--accent); }
+  .cockpit-card .desc { font-size: 12.5px; color: var(--text-soft); margin-top: 6px; }
+
+  .scenario-toggle {
+    display: inline-flex; gap: 2px;
+    background: var(--surface-soft); padding: 4px; border-radius: 999px;
+    margin-top: 12px;
+  }
+  .scenario-toggle button {
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; color: var(--text-soft);
+    transition: all var(--transition);
+  }
+  .scenario-toggle button.active {
+    background: var(--text); color: white;
+  }
+
+  .preview-classes {
+    margin-top: 28px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .class-chip {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+    text-align: left;
+  }
+  .class-chip .pct { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .class-chip .name { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 4px; }
+  .class-chip .count { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .class-chip.content .pct { color: var(--content); }
+  .class-chip.edicao .pct { color: var(--edicao); }
+  .class-chip.visualizacao .pct { color: var(--visualizacao); }
+  .class-chip.n3 .pct { color: var(--n3); }
+
+  .preview-roi {
+    margin-top: 28px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .roi-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .roi-header h5 { font-size: 15px; }
+  .roi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  .roi-input { display: flex; flex-direction: column; gap: 6px; }
+  .roi-input label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .roi-input input {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; font-size: 14px;
+    font-family: inherit; color: var(--text);
+  }
+  .roi-input input:focus { outline: none; border-color: var(--accent); }
+  .roi-output {
+    background: var(--surface); border: 1px dashed var(--accent);
+    border-radius: 6px; padding: 10px;
+  }
+  .roi-output .out-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .roi-output .out-value { font-size: 18px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+
+  .preview-sample {
+    margin-top: 28px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .preview-sample h5 { font-size: 14px; margin-bottom: 14px; }
+  .sample-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+  .sample-tags { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sample-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: rgba(245,158,11,0.15); color: var(--edicao); }
+  .sample-tag.vol { background: var(--surface-soft); color: var(--text-soft); }
+  .sample-q, .sample-a { font-size: 13px; line-height: 1.55; }
+  .sample-q strong, .sample-a strong { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .sample-a { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+  .preview-features {
+    margin-top: 56px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: var(--radius); padding: 22px;
+  }
+  .feature-card .icon { font-size: 22px; margin-bottom: 12px; }
+  .feature-card h5 { color: white; margin-bottom: 6px; }
+  .feature-card p { color: rgba(255,255,255,0.65); font-size: 13.5px; }
+
+  /* ─── Cases / Social Proof ────────────────────────────── */
+  .cases { background: var(--surface); }
+  .cases-hero {
+    margin-top: 48px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 44px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px;
+    align-items: center;
+  }
+  .cases-hero .big-num { font-size: 72px; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; line-height: 1; }
+  .cases-hero .big-num small { font-size: 28px; font-weight: 600; color: var(--text); }
+  .cases-hero h3 { margin-top: 12px; }
+  .cases-hero p { color: var(--text-soft); font-size: 15px; margin-top: 12px; }
+  .case-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  }
+  .case-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .case-pill .name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .case-pill .ret { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .case-pill .meta { font-size: 11px; color: var(--muted); }
+  .cases-disclaimer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
+
+  /* ─── Deliverable cards (small list) ────────────────── */
+  .deliverable { background: var(--bg); }
+  .deliverable-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .del-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+  .del-item .check {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; font-weight: 700;
+  }
+  .del-item h5 { margin-bottom: 6px; }
+  .del-item p { color: var(--text-soft); font-size: 14px; }
+
+  /* ─── Form ───────────────────────────────────────────── */
+  .form-section { background: var(--surface); padding: 100px 0; }
+  .form-wrapper {
+    max-width: 760px; margin: 48px auto 0;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 44px;
+    box-shadow: var(--shadow);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-grid label.full { grid-column: 1 / -1; }
+  .form-grid label { display: flex; flex-direction: column; gap: 8px; }
+  .form-grid label > span { font-size: 14px; font-weight: 600; color: var(--text); }
+  .form-grid input, .form-grid select, .form-grid textarea {
+    font-family: inherit; font-size: 15px;
+    padding: 12px 14px; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--surface);
+    color: var(--text);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .form-grid small { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .qualifier-note {
+    grid-column: 1 / -1;
+    background: var(--accent-soft); border: 1px solid #FFD4C2;
+    color: #9A2D0D; font-size: 13px;
+    padding: 14px 16px; border-radius: var(--radius-sm);
+  }
+  .qualifier-note strong { color: #6B1F08; }
+  .qualifier-note a { color: #6B1F08; text-decoration: underline; }
+  .form-submit { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .form-disclaimer { font-size: 12px; color: var(--muted); }
+  .form-success {
+    display: none;
+    background: #ECFDF5; border: 1px solid #A7F3D0;
+    color: #065F46; padding: 18px; border-radius: var(--radius-sm);
+    margin-bottom: 18px;
+  }
+  .form-success.active { display: block; }
+
+  /* ─── FAQ ────────────────────────────────────────────── */
+  .faq { background: var(--bg); }
+  .faq-list { max-width: 780px; margin: 48px auto 0; }
+  .faq-list details {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 12px;
+    padding: 20px 24px; transition: all var(--transition);
+  }
+  .faq-list details[open] { box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+  .faq-list summary {
+    list-style: none; cursor: pointer;
+    font-weight: 600; font-size: 16px; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: '+'; font-size: 22px; color: var(--accent); font-weight: 300;
+    transition: transform var(--transition);
+  }
+  .faq-list details[open] summary::after { transform: rotate(45deg); }
+  .faq-list details p { margin-top: 14px; color: var(--text-soft); font-size: 15px; }
+
+  /* ─── Final CTA + Footer ─────────────────────────────── */
+  .final-cta { background: var(--bg-dark); color: white; padding: 88px 0; }
+  .final-cta h2 { color: white; max-width: 720px; }
+  .final-cta .lead { color: rgba(255,255,255,0.72); max-width: 600px; }
+  footer.site-footer { background: var(--bg-dark); color: rgba(255,255,255,0.7); padding: 56px 0 32px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-grid p { font-size: 14px; margin-top: 14px; max-width: 320px; }
+  .footer-grid h6 { font-size: 13px; font-weight: 600; color: white; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+  .footer-grid a { display: block; font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 10px; transition: color var(--transition); }
+  .footer-grid a:hover { color: var(--accent); }
+  .footer-bottom {
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ─── Responsive ─────────────────────────────────────── */
+  @media (max-width: 980px) {
+    section { padding: 60px 0; }
+    .hero { padding: 56px 0 40px; }
+    .pain-grid, .deliverable-grid { grid-template-columns: repeat(2, 1fr); }
+    .helpdesk-tabs { grid-template-columns: repeat(3, 1fr); }
+    .steps-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .form-wrapper { padding: 28px 22px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .tutorial-steps { grid-template-columns: 1fr; }
+    .preview-cockpit { grid-template-columns: 1fr; }
+    .preview-classes { grid-template-columns: repeat(2, 1fr); }
+    .roi-grid { grid-template-columns: 1fr 1fr; }
+    .preview-features { grid-template-columns: 1fr; }
+    .cases-hero { grid-template-columns: 1fr; padding: 28px; }
+    .case-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .pain-grid, .deliverable-grid { grid-template-columns: 1fr; }
+    .helpdesk-tabs { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .case-grid { grid-template-columns: 1fr; }
+    .roi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="site-header">
+  <div class="container header-content">
+    <a href="https://cloudhumans.com" class="logo">
+      <img src="https://extrator-conversas-diagnostico.vercel.app/logos/ch-logo.png" alt="Cloud Humans">
+    </a>
+    <nav class="header-right">
+      <a href="https://cloudhumans.com">cloudhumans.com</a>
+      <a href="#formulario" class="header-cta">Solicitar diagnóstico</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="eyebrow">Diagnóstico Comercial Automatizado · Gratuito</span>
+      <h1>Descubra em minutos <span class="accent">quanto da sua operação de atendimento pode ser automatizada com IA.</span></h1>
+      <p class="lead">Envie o histórico de conversas do seu helpdesk e nossa equipe entrega um diagnóstico completo do potencial de automação — em até <strong>2 dias úteis</strong>.</p>
+      <div class="qualification">
+        <span>⚡</span>
+        <span>Exclusivo para operações com <strong>+4.500 tickets/mês</strong> e <strong>+5 operadores</strong>.</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#formulario" class="cta-primary">Solicitar diagnóstico →</a>
+        <a href="#como-funciona" class="cta-secondary">Como funciona</a>
+      </div>
+      <div class="hero-trust">
+        <span>Empresas com os melhores resultados Cloud Humans</span>
+        <div class="clients">
+          <img src="https://logo.clearbit.com/cayena.com" alt="Cayena" onerror="this.outerHTML='<span class=&quot;client-fallback&quot;>Cayena</span>'">
+          <img src="https://logo.clearbit.com/goomer.com.br" alt="Goomer" onerror="this.outerHTML='<span class=&quot;client-fallback&quot;>Goomer</span>'">
+          <img src="https://logo.clearbit.com/yampi.com.br" alt="Yampi" onerror="this.outerHTML='<span class=&quot;client-fallback&quot;>Yampi</span>'">
+          <img src="https://framerusercontent.com/images/ujMzDc1FJrJKMn5BkLaKGefFHQY.png?width=400&height=55" alt="Reserva">
+          <img src="https://logo.clearbit.com/remessaonline.com.br" alt="Remessa Online" onerror="this.outerHTML='<span class=&quot;client-fallback&quot;>Remessa Online</span>'">
+          <img src="https://framerusercontent.com/images/RtouNFh2TcqRL6pgjyH8F0RLxVo.png?width=1617&height=397" alt="Solides">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STATS BAR ═══════ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">60%+</div>
+        <div class="label">Retenção N1 média da carteira Cloud Humans (top 20 cases em produção).</div>
+      </div>
+      <div class="stat">
+        <div class="num">96%</div>
+        <div class="label">Acurácia em respostas e ações tomadas pela IA da Cloud Humans.</div>
+      </div>
+      <div class="stat">
+        <div class="num">2 dias úteis</div>
+        <div class="label">Tempo de entrega do seu diagnóstico personalizado, com revisão humana.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROBLEM ═══════ -->
+<section class="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">O que ninguém te conta</span>
+      <h2>A maioria das operações de suporte tem 60–80% do volume automatizável — e não sabe.</h2>
+      <p class="lead">Dúvidas se repetem, o custo por ticket sobe a cada mês e o SLA vira luta nos picos. Sem mapeamento, ninguém prioriza o que automatizar primeiro.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="icon">🔁</div><h5>Tickets repetitivos</h5><p>FAQ pura consome o time enquanto problemas complexos esperam.</p></div>
+      <div class="pain-card"><div class="icon">📈</div><h5>Custo crescente</h5><p>Headcount cresce mês a mês, mas o ROI por agente fica estagnado.</p></div>
+      <div class="pain-card"><div class="icon">⏱️</div><h5>SLA difícil no pico</h5><p>Picos sazonais viram crise. Solução manual = mais gente, mais custo.</p></div>
+      <div class="pain-card"><div class="icon">🕳️</div><h5>Sem visibilidade</h5><p>Faltam dados sobre o que é FAQ, o que precisa de integração e o que exige humano.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMO FUNCIONA ═══════ -->
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Como funciona</span>
+      <h2>3 passos. Sem reunião. Sem NDA.</h2>
+      <p class="lead">Você sobe seu histórico, a gente analisa, você recebe o relatório completo. Simples assim.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h4>Suba o histórico de conversas</h4>
+        <p>Exporte o CSV (ou planilha) do seu helpdesk e envie pelo formulário. Não sabe como? Te guiamos passo a passo logo abaixo.</p>
+      </div>
+      <div class="step featured">
+        <span class="step-num">2</span>
+        <h4>Nossa equipe analisa</h4>
+        <p>Especialistas Cloud Humans rodam o diagnóstico, classificam temas, identificam padrões e calculam o teto real de automação da sua operação.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h4>Receba o diagnóstico</h4>
+        <p>Em até 2 dias úteis, você recebe no email o relatório completo: curva ABC, classes, ROI estimado e amostras auditáveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HELPDESK TUTORIAL INLINE ═══════ -->
+<section class="helpdesks" id="extrair">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Passo a passo</span>
+      <h2>Como extrair o histórico do seu helpdesk</h2>
+      <p class="lead">Selecione a sua plataforma e veja o passo a passo aqui mesmo — sem precisar sair da página.</p>
+    </div>
+
+    <div class="helpdesk-tabs">
+      <button class="helpdesk-tab active" data-helpdesk="zendesk"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/zendesk.png" alt="Zendesk"><span>Zendesk</span></button>
+      <button class="helpdesk-tab" data-helpdesk="hubspot"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/hubspot.png" alt="HubSpot"><span>HubSpot</span></button>
+      <button class="helpdesk-tab" data-helpdesk="intercom"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/intercom.png" alt="Intercom"><span>Intercom</span></button>
+      <button class="helpdesk-tab" data-helpdesk="crisp"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/crisp.png" alt="Crisp"><span>Crisp</span></button>
+      <button class="helpdesk-tab" data-helpdesk="movidesk"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/movidesk.png" alt="Movidesk"><span>Movidesk</span></button>
+      <button class="helpdesk-tab" data-helpdesk="freshdesk"><img src="https://extrator-conversas-diagnostico.vercel.app/logos/freshdesk.png" alt="Freshdesk"><span>Freshdesk</span></button>
+    </div>
+
+    <!-- Tutorial container — populated by JS -->
+    <div class="helpdesk-tutorial" id="tutorial-content">
+      <!-- preenchido via JS -->
+    </div>
+
+    <p class="helpdesk-other">Usa outro helpdesk (Salesforce, Chatwoot, Octadesk, Blip, Cloudchat...)? <a href="#formulario">Selecione "Outro" no formulário</a> que a gente te ajuda com a extração.</p>
+  </div>
+</section>
+
+<!-- ═══════ DELIVERY PREVIEW — INTERATIVO ═══════ -->
+<section class="delivery">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">O que você recebe</span>
+      <h2>Não é PDF. É um produto interativo.</h2>
+      <p class="lead">Diagnóstico ao vivo, com cenários ajustáveis e calculadora de ROI. Você muda o número, o relatório recalcula. Veja uma prévia funcional logo abaixo — clique nos botões pra interagir.</p>
+    </div>
+
+    <div class="preview-card">
+      <div class="preview-header">
+        <div class="preview-dots"><span></span><span></span><span></span></div>
+        <div class="preview-url">diagnostico.cloudhumans.com/relatorios/sua-empresa</div>
+        <div class="preview-tab">Visão Geral</div>
+      </div>
+
+      <div class="preview-body">
+        <!-- Cockpit -->
+        <div class="preview-cockpit">
+          <div class="cockpit-card">
+            <div class="label">Teto de automação</div>
+            <div class="value accent" id="prev-teto">73%</div>
+            <div class="desc" id="prev-cenario-desc">Cenário Realista — média histórica da carteira</div>
+            <div class="scenario-toggle">
+              <button data-scenario="conservador">Conservador</button>
+              <button data-scenario="realista" class="active">Realista</button>
+              <button data-scenario="otimista">Otimista</button>
+            </div>
+          </div>
+          <div class="cockpit-card">
+            <div class="label">Tickets analisados</div>
+            <div class="value">8.000</div>
+            <div class="desc">Janela dos últimos 90 dias</div>
+          </div>
+          <div class="cockpit-card">
+            <div class="label">Macro-temas identificados</div>
+            <div class="value">13</div>
+            <div class="desc">Top 3 cobrem 76% do volume</div>
+          </div>
+        </div>
+
+        <!-- Class breakdown -->
+        <h5 style="margin-bottom: 14px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;">Composição da base</h5>
+        <div class="preview-classes">
+          <div class="class-chip content">
+            <div class="pct" id="prev-content">16%</div>
+            <div class="name">Conteúdo</div>
+            <div class="count">FAQ pura · resolve por base de conhecimento</div>
+          </div>
+          <div class="class-chip edicao">
+            <div class="pct" id="prev-edicao">57%</div>
+            <div class="name">Edição</div>
+            <div class="count">Recuperar senha, alterar cadastro · API necessária</div>
+          </div>
+          <div class="class-chip visualizacao">
+            <div class="pct" id="prev-visualizacao">27%</div>
+            <div class="name">Visualização</div>
+            <div class="count">Consultar saldo, status · API de leitura</div>
+          </div>
+          <div class="class-chip n3">
+            <div class="pct" id="prev-n3">0%</div>
+            <div class="name">N3 / Humano</div>
+            <div class="count">Negociação, casos complexos · sempre escala</div>
+          </div>
+        </div>
+
+        <!-- ROI Calculator -->
+        <div class="preview-roi">
+          <div class="roi-header">
+            <h5>💰 Calculadora de ROI · ajuste os inputs e veja o impacto</h5>
+          </div>
+          <div class="roi-grid">
+            <div class="roi-input">
+              <label>Tickets/mês</label>
+              <input type="number" id="roi-volume" value="8000" min="0">
+            </div>
+            <div class="roi-input">
+              <label>Custo por ticket (R$)</label>
+              <input type="number" id="roi-custo" value="6" min="0" step="0.5">
+            </div>
+            <div class="roi-output">
+              <div class="out-label">Tickets recuperados/mês</div>
+              <div class="out-value" id="roi-tickets">5.840</div>
+            </div>
+            <div class="roi-output">
+              <div class="out-label">Economia anual estimada</div>
+              <div class="out-value" id="roi-economia">R$ 420.480</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample audit -->
+        <div class="preview-sample">
+          <h5>🔍 Amostra auditável · um ticket real por macro-tema (com PII removida)</h5>
+          <div class="sample-card">
+            <div class="sample-tags">
+              <span class="sample-tag">Edição</span>
+              <span class="sample-tag vol">Problemas de Acesso · 542 tickets · 55,5% da base</span>
+            </div>
+            <div class="sample-q"><strong>Pergunta do cliente</strong>Não consegue acessar o sistema mesmo colocando CPF do titular e senha correta.</div>
+            <div class="sample-a"><strong>Resposta atual do time</strong>Forneceu um link alternativo de acesso que resolveu o problema.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-features">
+      <div class="feature-card">
+        <div class="icon">🎛️</div>
+        <h5>Cenários customizáveis</h5>
+        <p>Ajuste teto por classe (Conteúdo / Edição / Visualização / N3) e veja o número recalcular ao vivo.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h5>Calculadora ROI interativa</h5>
+        <p>Mude volume, custo unitário e SLA. A economia anual recalcula em tempo real.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔎</div>
+        <h5>Amostras auditáveis</h5>
+        <p>1 ticket real por macro-tema com PII removida. Você confere a classificação caso a caso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CASES — Social proof ═══════ -->
+<section class="cases">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Cases reais · dados da carteira</span>
+      <h2>Em média, clientes Cloud Humans recuperam <span style="color: var(--accent)">mais de 60% dos atendimentos N1</span>.</h2>
+      <p class="lead">Esses são os números de operações reais hoje em produção — direto do nosso CRM, sem inflar. Cada cliente tem perfil próprio (vertical, volume, canal), por isso seu diagnóstico vai dizer onde a sua operação se encaixa.</p>
+    </div>
+
+    <div class="cases-hero">
+      <div>
+        <div class="big-num">60%<small>+</small></div>
+        <h3>Retenção N1 média da carteira</h3>
+        <p>Cálculo feito sobre as 20 melhores operações ativas (filtro: Type=Novo Cliente, retenção em produção há +90 dias). Os melhores cases passam de 80%, mas a média honesta da carteira fica acima de 60%.</p>
+      </div>
+      <div class="case-grid">
+        <div class="case-pill">
+          <span class="name">Solides</span>
+          <span class="ret">63%</span>
+          <span class="meta">25.000 tickets/mês · RH-tech</span>
+        </div>
+        <div class="case-pill">
+          <span class="name">Reserva</span>
+          <span class="ret">73%</span>
+          <span class="meta">2.000 tickets/mês · Varejo</span>
+        </div>
+        <div class="case-pill">
+          <span class="name">Cayena</span>
+          <span class="ret">83%</span>
+          <span class="meta">30.000 tickets/mês · B2B SaaS</span>
+        </div>
+        <div class="case-pill">
+          <span class="name">Yampi</span>
+          <span class="ret">73%</span>
+          <span class="meta">10.000 tickets/mês · E-commerce</span>
+        </div>
+        <div class="case-pill">
+          <span class="name">Remessa Online</span>
+          <span class="ret">72%</span>
+          <span class="meta">15.000 tickets/mês · Fintech</span>
+        </div>
+        <div class="case-pill">
+          <span class="name">Goomer</span>
+          <span class="ret">74%</span>
+          <span class="meta">6.000 tickets/mês · Restaurantes</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="cases-disclaimer">* Métrica: % de tickets resolvidos pela ClaudIA sem escalada N2. Valores extraídos do CRM Cloud Humans em maio/2026.</p>
+  </div>
+</section>
+
+<!-- ═══════ DELIVERABLE LIST ═══════ -->
+<section class="deliverable">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Itens do diagnóstico</span>
+      <h2>Tudo que vem no relatório final.</h2>
+    </div>
+    <div class="deliverable-grid">
+      <div class="del-item"><div class="check">✓</div><h5>Teto de automação</h5><p>Em 3 cenários (conservador, realista, otimista) com explicação de como chegamos em cada número.</p></div>
+      <div class="del-item"><div class="check">✓</div><h5>Composição da base</h5><p>Macro-temas consolidados, volume por tema e classificação Conteúdo / Edição / Visualização / N3.</p></div>
+      <div class="del-item"><div class="check">✓</div><h5>Calculadora ROI dinâmica</h5><p>Você ajusta volume, custo unitário e SLA. O relatório recalcula tickets recuperáveis e economia anual.</p></div>
+      <div class="del-item"><div class="check">✓</div><h5>Conteúdos ideais</h5><p>Roadmap da base de conhecimento: o que criar, o que importar e quais APIs integrar.</p></div>
+      <div class="del-item"><div class="check">✓</div><h5>Amostras auditáveis</h5><p>1 ticket real por macro-tema com PII removida — você confere cada classificação na mão.</p></div>
+      <div class="del-item"><div class="check">✓</div><h5>Modo customizado</h5><p>Trave o teto por tema e simule "e se eu só automatizar isso?" — útil pra priorização interna.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FORM ═══════ -->
+<section class="form-section" id="formulario">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Solicitar diagnóstico</span>
+      <h2>Envie seu CSV e receba o relatório completo</h2>
+      <p class="lead">Preencha os dados abaixo, anexe o histórico de conversas e nossa equipe entrega o diagnóstico no seu email em até 2 dias úteis.</p>
+    </div>
+
+    <div class="form-wrapper">
+      <div class="form-success" id="formSuccess">
+        ✅ <strong>Recebido!</strong> Seu pedido foi registrado. Em até 2 dias úteis você recebe o diagnóstico no email cadastrado. Nossa equipe pode entrar em contato pelo WhatsApp se precisarmos de algum detalhe adicional.
+      </div>
+
+      <form id="diagForm" action="https://formsubmit.co/sales@cloudhumans.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="🆕 Novo diagnóstico submetido — diagnostico.cloudhumans.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_autoresponse" value="Obrigado por solicitar o Diagnóstico Comercial Automatizado da Cloud Humans! Recebemos seu histórico e nossa equipe vai analisar com cuidado. Em até 2 dias úteis você receberá o relatório completo neste email. Qualquer dúvida, responda esta mensagem ou nos chame no WhatsApp +55 11 5192-7282.">
+
+        <div class="form-grid">
+          <label><span>Seu nome *</span><input type="text" name="Nome" required placeholder="Ex: Maria Souza"></label>
+          <label><span>Email corporativo *</span><input type="email" name="Email" required placeholder="voce@empresa.com"></label>
+          <label><span>Empresa *</span><input type="text" name="Empresa" required placeholder="Nome da sua empresa"></label>
+          <label><span>WhatsApp *</span><input type="tel" name="WhatsApp" required placeholder="(11) 99999-9999"></label>
+          <label>
+            <span>Helpdesk utilizado *</span>
+            <select name="Helpdesk" required>
+              <option value="">Selecione...</option>
+              <option>Zendesk</option><option>HubSpot</option><option>Intercom</option>
+              <option>Crisp</option><option>Movidesk</option><option>Freshdesk</option>
+              <option>Salesforce</option><option>Octadesk</option><option>Chatwoot</option>
+              <option>Blip</option><option>Cloudchat</option><option>WhatsApp (sem helpdesk)</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label><span>Cargo *</span><input type="text" name="Cargo" required placeholder="Ex: Head of CX"></label>
+          <label><span>Volume de tickets/mês *</span><input type="number" name="Volume_Tickets_Mes" required min="0" placeholder="Ex: 8000"></label>
+          <label><span>Operadores no time *</span><input type="number" name="Operadores" required min="0" placeholder="Ex: 12"></label>
+          <label class="full">
+            <span>Histórico de conversas (CSV / XLSX / ZIP) *</span>
+            <input type="file" name="CSV" accept=".csv,.xlsx,.xls,.zip,.tsv" required>
+            <small>Aceitamos .csv, .xlsx, .xls, .tsv ou .zip. Até 25MB. Quanto mais conversas, mais preciso o diagnóstico (recomendado: últimos 90 dias).</small>
+          </label>
+          <label class="full">
+            <span>Algo que precisamos saber? (opcional)</span>
+            <textarea name="Observacao" rows="3" placeholder="Ex: a coluna 'mensagem' tá em outro idioma, queremos focar só em tickets do canal X, precisamos de NDA antes da entrega..."></textarea>
+          </label>
+          <div class="qualifier-note">
+            ⚠️ O Diagnóstico é exclusivo para operações com <strong>+4.500 tickets/mês</strong> e <strong>+5 operadores</strong>. Se sua operação é menor, <a href="https://cloudhumans.com" target="_blank" rel="noopener">fale com a gente diretamente</a> — temos outros caminhos.
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="cta-primary">Enviar para análise →</button>
+          <p class="form-disclaimer">🔒 Seu CSV é usado exclusivamente para gerar seu diagnóstico. PII (nomes, telefones, CPF) é removida automaticamente antes do processamento. Nenhuma informação é compartilhada com terceiros.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Tudo que você precisa saber</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>O que acontece com o meu CSV?</summary><p>Os dados são usados exclusivamente para gerar o seu diagnóstico. Removemos automaticamente qualquer informação pessoal identificável (nomes, CPFs, telefones, emails, endereços) antes de qualquer processamento. Os dados não são compartilhados com terceiros e podem ser excluídos a qualquer momento mediante solicitação.</p></details>
+      <details><summary>Preciso ser cliente Cloud Humans?</summary><p>Não. O diagnóstico é gratuito e sem compromisso. Você recebe a análise completa, e fica com a decisão de seguir com a gente, implementar internamente, ou simplesmente arquivar. É um produto de valor real, não um pretexto pra reunião comercial.</p></details>
+      <details><summary>Quanto tempo leva pra receber o resultado?</summary><p>Em até 2 dias úteis. Nossa equipe revisa o diagnóstico antes de enviar pra garantir qualidade e contexto. Se precisarmos de algum detalhe adicional, entramos em contato pelo email ou WhatsApp cadastrado.</p></details>
+      <details><summary>Vocês assinam NDA?</summary><p>Para o diagnóstico self-service, não é necessário — não acessamos sistemas internos, apenas o CSV que você envia. Se a sua empresa exigir NDA antes da entrega, podemos providenciar. Basta sinalizar no campo de observação.</p></details>
+      <details><summary>Por que mínimo de 4.500 tickets/mês e 5 operadores?</summary><p>Abaixo desse volume, a recomendação de automação tem ROI marginal e exige uma abordagem diferente (mais consultiva). Operações menores podem agendar uma conversa direta com o nosso time pelo cloudhumans.com — temos outros caminhos pra te ajudar.</p></details>
+      <details><summary>E se meu CSV não tiver o conteúdo das conversas, só os metadados?</summary><p>Alguns helpdesks (Zendesk, HubSpot, Intercom, Freshdesk) limitam o export padrão a metadados, sem o texto completo das mensagens. Se for o seu caso, sinalize no campo de observação que a gente te ajuda via API ou outro caminho — temos integração com a maioria das plataformas.</p></details>
+      <details><summary>O diagnóstico funciona com qualquer helpdesk?</summary><p>Sim, desde que você consiga exportar o histórico em CSV, XLSX, TSV ou ZIP. Damos tutorial passo a passo pros 6 helpdesks mais usados (Zendesk, HubSpot, Intercom, Crisp, Movidesk, Freshdesk). Outros também funcionam — só selecione "Outro" no formulário.</p></details>
+      <details><summary>Que retenção média esperar?</summary><p>Em produção, clientes Cloud Humans entregam em média mais de 60% de retenção N1 (% de tickets resolvidos pela ClaudIA sem escalar para humano). Os melhores cases passam de 80%. Mas cada operação tem perfil próprio — o seu diagnóstico vai dizer onde sua operação se encaixa.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FINAL CTA ═══════ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Pronto pra começar?</span>
+      <h2>Suba seu histórico agora e descubra o teto de automação da sua operação.</h2>
+      <p class="lead">Em até 2 dias úteis você sabe exatamente quanto pode automatizar — sem reunião, sem NDA, sem pressão comercial.</p>
+      <div style="margin-top: 32px;"><a href="#formulario" class="cta-primary">Solicitar diagnóstico →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="https://extrator-conversas-diagnostico.vercel.app/logos/ch-logo.png" alt="Cloud Humans" style="height: 28px; opacity: 0.9;">
+        <p>A única IA de atendimento que escala e se paga sozinha. Em média, mais de 60% dos atendimentos N1 resolvidos sem humano — com 96% de acurácia.</p>
+      </div>
+      <div>
+        <h6>Cloud Humans</h6>
+        <a href="https://cloudhumans.com">Site principal</a>
+        <a href="https://cloudhumans.com/por-que-claudia">Por que nós</a>
+        <a href="https://cloudhumans.com/prices">Preço</a>
+        <a href="https://cloudhumans.com/security">Segurança</a>
+      </div>
+      <div>
+        <h6>Recursos</h6>
+        <a href="#extrair">Como extrair CSV</a>
+        <a href="https://cloudhumans.com/blog">Blog</a>
+        <a href="https://cloudhumans.com/case">Cases</a>
+      </div>
+      <div>
+        <h6>Contato</h6>
+        <a href="mailto:sales@cloudhumans.com">sales@cloudhumans.com</a>
+        <a href="https://api.whatsapp.com/send/?phone=551151927282" target="_blank" rel="noopener">+55 11 5192-7282</a>
+        <a href="https://www.linkedin.com/company/cloud-humans/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cloud Humans. Todos os direitos reservados.</span>
+      <span>
+        <a href="https://cloudhumans.com/privacy-policy">Política de privacidade</a> ·
+        <a href="https://cloudhumans.com/terms">Termos de uso</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ────────────────────────────────────────────────────── */
+  /* TUTORIAIS POR HELPDESK — instruções compiladas das    */
+  /* docs oficiais (Zendesk, HubSpot, Intercom, Crisp,     */
+  /* Movidesk, Freshdesk).                                  */
+  /* ────────────────────────────────────────────────────── */
+
+  const TUTORIALS = {
+    zendesk: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/zendesk.png',
+      title: 'Exportar tickets do Zendesk',
+      steps: [
+        { title: 'Acesse o Admin Center', body: 'Clique no ícone de engrenagem no menu lateral. No menu, vá em <code>Conta</code> → <code>Ferramentas</code> → <code>Relatórios</code>.' },
+        { title: 'Abra a aba "Export"', body: 'Na tela de Relatórios, clique na aba <code>Export</code> no topo.' },
+        { title: 'Solicite o export em CSV', body: 'Ao lado de "Export CSV", clique em <code>Request file</code>. O Zendesk processa em background.' },
+        { title: 'Receba e baixe o arquivo', body: 'Você recebe um email com o link de download. O arquivo vem em <code>.zip</code> contendo o CSV completo. Salve e suba no formulário abaixo.' }
+      ],
+      note: '<strong>Atenção:</strong> o export padrão de "view" pode trazer só metadados (sem o texto das mensagens). Use o Full Data Export (acima) ou marque "Outro" no formulário pra usarmos a API.',
+      docLink: 'https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account'
+    },
+    hubspot: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/hubspot.png',
+      title: 'Exportar tickets do HubSpot',
+      steps: [
+        { title: 'Vá para a área de Tickets', body: 'No menu superior, acesse <code>CRM</code> → <code>Tickets</code>. Você verá a lista de todos os tickets da sua conta.' },
+        { title: 'Aplique filtros (opcional)', body: 'Use os filtros pra restringir a janela: últimos 90 dias, status fechado, etc. Quanto mais focado, melhor.' },
+        { title: 'Clique em "Export"', body: 'No canto superior direito da tabela, clique em <code>Export</code>. Se estiver em Board View, vá em <code>Board options</code> → <code>Export view</code>.' },
+        { title: 'Escolha CSV e baixe', body: 'No diálogo, selecione <code>CSV</code> como formato. Você recebe um email com o link de download (válido por 30 dias). Salve e suba no formulário abaixo.' }
+      ],
+      note: '<strong>Importante:</strong> o export nativo traz dados estruturados dos tickets, mas o conteúdo das mensagens das <em>conversas</em> pode não vir. Se for o caso, marque "Outro" no formulário que ajudamos via Conversations API.',
+      docLink: 'https://knowledge.hubspot.com/import-and-export/export-records'
+    },
+    intercom: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/intercom.png',
+      title: 'Exportar conversas do Intercom',
+      steps: [
+        { title: 'Abra Reports', body: 'No menu lateral, clique em <code>Reports</code> e depois em <code>Data Export</code>.' },
+        { title: 'Selecione "Conversations"', body: 'Na tela de Data Export, escolha a aba <code>Conversations</code> (ou <code>Tickets</code>, dependendo do que quer analisar).' },
+        { title: 'Defina o timeframe', body: 'Selecione a janela (recomendado: últimos 90 dias) e aplique filtros opcionais (tag, time, status). Confirme.' },
+        { title: 'Baixe o CSV', body: 'Se <10k linhas, baixa direto no browser. Se for maior, chega por email em até 1 hora. Salve e suba no formulário.' }
+      ],
+      note: '<strong>Atenção:</strong> o CSV padrão do Intercom traz <em>metadados</em> (IDs, timestamps, métricas) mas o <strong>conteúdo das mensagens não vem</strong> nativamente. Pro texto completo, marque "Outro" no formulário ou peça que a gente puxe via Conversations API.',
+      docLink: 'https://www.intercom.com/help/en/articles/2046229-export-your-conversations-data'
+    },
+    crisp: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/crisp.png',
+      title: 'Exportar conversas do Crisp',
+      steps: [
+        { title: 'Acesse a Inbox', body: 'No painel do Crisp, abra a <code>Inbox</code> e clique no menu de ações no canto superior direito.' },
+        { title: 'Exporte os contatos', body: 'Clique em <code>Action</code> → <code>Export contact profiles</code>. Isso gera um CSV com a lista de contatos e metadados.' },
+        { title: 'Para o conteúdo das conversas', body: 'O Crisp não tem export nativo de mensagens. Use o plugin <code>Export Thread</code> (gratuito no marketplace) ou a integração <strong>Briskport</strong> pra puxar conversas completas.' },
+        { title: 'Suba o resultado', body: 'Tanto o CSV de contatos quanto o export do plugin servem. Suba no formulário abaixo — nossa equipe extrai o que precisa pra rodar o diagnóstico.' }
+      ],
+      note: '<strong>Limitação do Crisp:</strong> o export nativo é limitado a contatos. Se você não tiver acesso fácil ao conteúdo das mensagens, marque "Outro" no formulário e nossa equipe ajuda via integração ou API.',
+      docLink: 'https://help.crisp.chat/en/article/how-to-export-user-data-g1h8jm/'
+    },
+    movidesk: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/movidesk.png',
+      title: 'Exportar tickets do Movidesk',
+      steps: [
+        { title: 'Acesse Relatórios Personalizados', body: 'No menu lateral, vá em <code>Relatórios personalizados</code> e clique em <code>Criar novo</code>.' },
+        { title: 'Configure filtros e colunas', body: 'Defina o período (últimos 90 dias é o ideal), status dos tickets, e selecione as colunas: assunto, descrição, mensagens, tags. Quanto mais campos, melhor.' },
+        { title: 'Solicite a exportação', body: 'No canto inferior direito, clique em <code>Solicitar exportação</code> e escolha <code>CSV</code> ou <code>XLSX</code>.' },
+        { title: 'Baixe quando estiver pronto', body: 'O Movidesk processa e disponibiliza o arquivo na própria tela de relatórios. Atenção: limite de 50.000 tickets por export. Salve e suba no formulário.' }
+      ],
+      note: '<strong>Dica:</strong> ao abrir o CSV no Excel, certifique-se de usar <code>Unicode (UTF-8)</code> como origem e <code>ponto e vírgula</code> como delimitador — caso contrário os acentos quebram.',
+      docLink: 'https://atendimento.movidesk.com/kb/pt-br/article/476693/relatorios-personalizados'
+    },
+    freshdesk: {
+      logo: 'https://extrator-conversas-diagnostico.vercel.app/logos/freshdesk.png',
+      title: 'Exportar tickets do Freshdesk',
+      steps: [
+        { title: 'Vá para a lista de tickets', body: 'No menu principal, abra <code>Tickets</code>. No canto superior direito, localize o botão <code>Export</code>.' },
+        { title: 'Selecione campos e formato', body: 'Escolha o formato <code>CSV</code> (ou Excel) e os campos: assunto, descrição, conversas, custom fields. Expanda "Show multiline text fields" pra incluir o texto completo dos tickets.' },
+        { title: 'Solicite o export', body: 'Clique em <code>Export</code>. O Freshdesk processa em background e envia link por email.' },
+        { title: 'Pro histórico completo', body: 'Se precisar das conversas completas e dados arquivados, vá em <code>Admin</code> → <code>Account</code> → <code>Account Details</code> e solicite Account Export. Vem por email em XML (a gente converte).' }
+      ],
+      note: '<strong>Importante:</strong> o export padrão pode não trazer a conversa completa nem tickets arquivados. Pro conteúdo total, use o Account Export ou marque "Outro" no formulário que ajudamos via API.',
+      docLink: 'https://support.freshdesk.com/support/solutions/articles/237405-how-can-i-export-tickets-including-the-content-of-the-ticket-'
+    }
+  };
+
+  /* Render tutorial */
+  function renderTutorial(key) {
+    const t = TUTORIALS[key];
+    if (!t) return;
+    const html = `
+      <div class="tutorial-header">
+        <img src="${t.logo}" alt="${key}">
+        <h3>${t.title}</h3>
+      </div>
+      <div class="tutorial-steps">
+        ${t.steps.map((s, i) => `
+          <div class="tutorial-step">
+            <div class="num">${i + 1}</div>
+            <div class="body">
+              <h6>${s.title}</h6>
+              <p>${s.body}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="tutorial-note">⚠️ ${t.note}</div>
+      <div class="tutorial-doclink">📘 Documentação oficial: <a href="${t.docLink}" target="_blank" rel="noopener">${t.docLink}</a></div>
+    `;
+    document.getElementById('tutorial-content').innerHTML = html;
+  }
+  document.querySelectorAll('.helpdesk-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.helpdesk-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTutorial(btn.dataset.helpdesk);
+    });
+  });
+  // Render initial tutorial (Zendesk)
+  renderTutorial('zendesk');
+
+  /* ────────────────────────────────────────────────────── */
+  /* PREVIEW INTERATIVO — toggle de cenários + calculadora */
+  /* ────────────────────────────────────────────────────── */
+
+  const SCENARIOS = {
+    conservador: { teto: 60, content: 16, edicao: 50, visualizacao: 60, n3: 0, desc: 'Cenário Conservador — só com APIs básicas e base de conhecimento' },
+    realista:    { teto: 73, content: 16, edicao: 65, visualizacao: 75, n3: 0, desc: 'Cenário Realista — média histórica da carteira Cloud Humans' },
+    otimista:    { teto: 87, content: 16, edicao: 85, visualizacao: 85, n3: 15, desc: 'Cenário Otimista — com integrações completas e APIs read/write' }
+  };
+
+  function applyScenario(name) {
+    const s = SCENARIOS[name];
+    document.getElementById('prev-teto').textContent = s.teto + '%';
+    document.getElementById('prev-cenario-desc').textContent = s.desc;
+    document.getElementById('prev-content').textContent = s.content + '%';
+    document.getElementById('prev-edicao').textContent = s.edicao + '%';
+    document.getElementById('prev-visualizacao').textContent = s.visualizacao + '%';
+    document.getElementById('prev-n3').textContent = s.n3 + '%';
+    // Recalcula ROI com novo teto
+    updateROI();
+  }
+  document.querySelectorAll('.scenario-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.scenario-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyScenario(btn.dataset.scenario);
+    });
+  });
+
+  /* ROI calculator */
+  function updateROI() {
+    const volume = parseFloat(document.getElementById('roi-volume').value) || 0;
+    const custo = parseFloat(document.getElementById('roi-custo').value) || 0;
+    const activeScenario = document.querySelector('.scenario-toggle button.active')?.dataset.scenario || 'realista';
+    const teto = SCENARIOS[activeScenario].teto / 100;
+    const recuperados = Math.round(volume * teto);
+    const economiaMes = recuperados * custo;
+    const economiaAno = economiaMes * 12;
+    document.getElementById('roi-tickets').textContent = recuperados.toLocaleString('pt-BR');
+    document.getElementById('roi-economia').textContent = 'R$ ' + economiaAno.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+  }
+  document.getElementById('roi-volume').addEventListener('input', updateROI);
+  document.getElementById('roi-custo').addEventListener('input', updateROI);
+  updateROI();
+
+  /* ────────────────────────────────────────────────────── */
+  /* FORM behavior                                          */
+  /* ────────────────────────────────────────────────────── */
+  const whatsappInput = document.querySelector('input[name="WhatsApp"]');
+  if (whatsappInput) {
+    whatsappInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      else if (v.length > 6) v = v.replace(/^(\d{2})(\d{4,5})(\d{0,4}).*/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+      else if (v.length > 0) v = v.replace(/^(\d{0,2}).*/, '($1');
+      e.target.value = v;
+    });
+  }
+
+  const form = document.getElementById('diagForm');
+  const success = document.getElementById('formSuccess');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      const volume = parseInt(form.querySelector('input[name="Volume_Tickets_Mes"]').value, 10) || 0;
+      const ops = parseInt(form.querySelector('input[name="Operadores"]').value, 10) || 0;
+      if (volume < 4500 || ops < 5) {
+        const ok = confirm(
+          `⚠️ Atenção: o Diagnóstico é exclusivo para operações com +4.500 tickets/mês e +5 operadores.\n\n` +
+          `Seus dados: ${volume.toLocaleString('pt-BR')} tickets/mês · ${ops} operadores.\n\n` +
+          `Quer continuar mesmo assim? Nossa equipe vai avaliar caso a caso e pode sugerir outro caminho.`
+        );
+        if (!ok) { e.preventDefault(); return; }
+      }
+      setTimeout(() => {
+        if (success) {
+          success.classList.add('active');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 200);
+    });
+  }
+</script>
+
+</body>
+</html>
